@@ -9,7 +9,8 @@ public class LoginTest extends TestBase {
     @Test
     public void loginTest() {
         AccountData user = new AccountData("kremenamalia17@mail.ru", "TestParol");
-        openHomePage();
-        login(user);
+
+        app.getNavigation().goToHomePage();
+        app.getLogin().login(user);
     }
 }
