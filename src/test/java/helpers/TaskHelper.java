@@ -2,39 +2,43 @@ package helpers;
 
 import manager.AppManager;
 import model.TaskData;
-import org.openqa.selenium.By;
-import org.openqa.selenium.JavascriptExecutor;
-import org.openqa.selenium.WebElement;
-import org.openqa.selenium.support.ui.ExpectedConditions;
-import org.openqa.selenium.support.ui.WebDriverWait;
-import java.time.Duration;
+import helpers.task.CreateTaskHelper;
+import helpers.task.VerificationTaskHelper;
+import helpers.task.DeleteTaskHelper;
 
-public class TaskHelper extends HelperBase {
+public class TaskHelper {
+
+    private final CreateTaskHelper creation;
+    private final VerificationTaskHelper verification;
+    private final DeleteTaskHelper deletion;
 
     public TaskHelper(AppManager manager) {
-        super(manager);
+        this.creation = new CreateTaskHelper(manager);
+        this.verification = new VerificationTaskHelper(manager);
+        this.deletion = new DeleteTaskHelper(manager);
+    }
+
+    public void openTaskInput() {
+        creation.openTaskInput();
+    }
+
+    public void enterTaskData(TaskData task) {
+        creation.enterTaskData(task);
+    }
+
+    public void submitTask() {
+        creation.submitTask();
     }
 
     public void createTask(TaskData task) {
-        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
-        JavascriptExecutor js = (JavascriptExecutor) driver;
+        creation.createTask(task);
+    }
 
-        driver.findElement(By.id("add-task")).click();
+    public boolean isTaskPresent(String title) {
+        return verification.isTaskPresent(title);
+    }
 
-        WebElement codeMirrorDiv = wait.until(
-                ExpectedConditions.presenceOfElementLocated(
-                        By.cssSelector("#add-task .CodeMirror")));
-
-        wait.until(d ->
-                (Boolean) js.executeScript(
-                        "return arguments[0].CodeMirror !== undefined", codeMirrorDiv));
-
-        js.executeScript(
-                "var cm = arguments[0].CodeMirror; cm.setValue(arguments[1]); cm.refresh();",
-                codeMirrorDiv, task.getTitle());
-
-        js.executeScript(
-                "var cm = arguments[0].CodeMirror; cm.execCommand('newlineAndIndent');",
-                codeMirrorDiv);
+    public void deleteTask(String title) {
+        deletion.deleteTask(title);
     }
 }

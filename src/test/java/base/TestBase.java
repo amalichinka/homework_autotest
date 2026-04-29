@@ -1,7 +1,6 @@
 package base;
 
 import manager.AppManager;
-import org.junit.After;
 import org.junit.Before;
 
 public class TestBase {
@@ -9,11 +8,6 @@ public class TestBase {
 
     @Before
     public void setUp() {
-        app = new AppManager();
-    }
-
-    @After
-    public void tearDown() {
-        app.stop();
+        app = AppManager.getInstance();
     }
 }
