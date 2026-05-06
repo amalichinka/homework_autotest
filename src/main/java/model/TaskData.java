@@ -9,7 +9,6 @@ public class TaskData {
         this.title = title;
     }
 
-    // Метод для создания уникальной задачи (как у подруги)
     public static TaskData createRandom() {
         String uniqueId = UUID.randomUUID().toString().substring(0, 8);
         return new TaskData("Test_" + uniqueId);
