@@ -36,3 +36,7 @@ build/
 
 ### Mac OS ###
 .DS_Store
+
+# Настройки с паролями
+settings.xml
+!settings.example.xml

@@ -3,6 +3,7 @@ package helpers;
 import manager.AppManager;
 import model.AccountData;
 import org.openqa.selenium.By;
+import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 
 public class LoginHelper extends HelperBase {
@@ -11,19 +12,8 @@ public class LoginHelper extends HelperBase {
         super(manager);
     }
 
-    public void login(AccountData user) {
-        driver.findElement(By.linkText("Войти")).click();
-        driver.findElement(By.cssSelector(".row__26fQN:nth-child(1) > input"))
-                .sendKeys(user.getUsername());
-        driver.findElement(By.id("password"))
-                .sendKeys(user.getPassword());
-        driver.findElement(By.cssSelector(".button__3eXSs")).click();
-    }
-
     public boolean isLoggedIn() {
         try {
-            wait = new org.openqa.selenium.support.ui.WebDriverWait(
-                    driver, java.time.Duration.ofSeconds(2));
             wait.until(ExpectedConditions.presenceOfElementLocated(By.id("add-task")));
             return true;
         } catch (Exception e) {
@@ -31,13 +21,52 @@ public class LoginHelper extends HelperBase {
         }
     }
 
-    public void loginIfNeeded(AccountData user) {
+    public void logout() {
+        try {
+            WebElement userMenu = driver.findElement(By.id("tl-bar-user"));
+            userMenu.click();
+            WebElement logoutBtn = wait.until(ExpectedConditions.elementToBeClickable(
+                    By.cssSelector("[data-menu-id$='-logout']")));
+            logoutBtn.click();
+
+            wait.until(ExpectedConditions.presenceOfElementLocated(By.linkText("Войти")));
+
+            System.out.println("Выполнен выход из аккаунта");
+        } catch (Exception e) {
+            System.out.println("Не удалось выполнить выход: " + e.getMessage());
+        }
+    }
+
+    public void login(AccountData user) {
         if (isLoggedIn()) {
-            System.out.println("Уже авторизован, пропускаю логин");
             return;
         }
-        System.out.println("Выполняю логин...");
-        login(user);
 
+        driver.get(manager.getBaseURL());
+
+        try {
+            driver.findElement(By.linkText("Войти")).click();
+        } catch (Exception e) {
+        }
+
+        driver.findElement(By.cssSelector(".row__26fQN:nth-child(1) > input"))
+                .sendKeys(user.getUsername());
+        driver.findElement(By.id("password"))
+                .sendKeys(user.getPassword());
+        driver.findElement(By.cssSelector(".button__3eXSs"))
+                .click();
+
+        wait.until(ExpectedConditions.presenceOfElementLocated(By.id("add-task")));
+    }
+
+    @Deprecated
+    public void loginRaw(AccountData user) {
+        driver.findElement(By.linkText("Войти")).click();
+        driver.findElement(By.cssSelector(".row__26fQN:nth-child(1) > input"))
+                .sendKeys(user.getUsername());
+        driver.findElement(By.id("password"))
+                .sendKeys(user.getPassword());
+        driver.findElement(By.cssSelector(".button__3eXSs"))
+                .click();
     }
 }

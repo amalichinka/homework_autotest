@@ -15,7 +15,6 @@ public class AppManager {
     private WebDriverWait wait;
     private final String baseURL;
 
-    // Хелперы
     private NavigationHelper navigation;
     private LoginHelper login;
     private TaskHelper task;
@@ -28,7 +27,9 @@ public class AppManager {
         wait = new WebDriverWait(driver, Duration.ofSeconds(10));
         driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
 
-        baseURL = "https://ticktick.com/";
+        baseURL = utils.Settings.getBaseUrl();
+        driver.manage().timeouts().implicitlyWait(
+                java.time.Duration.ofSeconds(utils.Settings.getTimeout()));
 
         navigation = new NavigationHelper(this, baseURL);
         login = new LoginHelper(this);

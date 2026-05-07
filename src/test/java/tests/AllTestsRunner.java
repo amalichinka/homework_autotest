@@ -7,9 +7,9 @@ import org.junit.runners.Suite;
 
 @RunWith(Suite.class)
 @Suite.SuiteClasses({
-        LoginTest.class,          // 1. Сначала логин
-        CreateTaskTest.class,     // 2. Затем создание
-        DeleteTaskTest.class      // 3. И удаление
+        LoginTest.class,
+        CreateTaskTest.class,
+        DeleteTaskTest.class
 })
 public class AllTestsRunner {
 

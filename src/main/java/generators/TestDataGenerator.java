@@ -28,7 +28,6 @@ public class TestDataGenerator {
             return;
         }
 
-        // Парсим аргументы
         int count = Integer.parseInt(args[0]);
         String filename = args[1];
         String format = args.length > 2 ? args[2] : "xml";

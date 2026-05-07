@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Settings>
+    <BaseUrl>https://ticktick.com/</BaseUrl>
+    <Login>your-email@example.com</Login>
+    <Password>your-password-here</Password>
+    <Browser>chrome</Browser>
+    <Timeout>10</Timeout>
+</Settings>

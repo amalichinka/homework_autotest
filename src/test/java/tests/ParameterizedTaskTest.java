@@ -1,17 +1,17 @@
 package tests;
 
-import base.TestBase;
-import model.AccountData;
+import base.AuthBase;
 import model.TaskData;
 import org.junit.Assert;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.junit.runners.Parameterized;
 import utils.XmlDataLoader;
+
 import java.util.Collection;
 
 @RunWith(Parameterized.class)
-public class ParameterizedTaskTest extends TestBase {
+public class ParameterizedTaskTest extends AuthBase {
 
     private final TaskData task;
 
@@ -29,12 +29,6 @@ public class ParameterizedTaskTest extends TestBase {
 
     @Test
     public void testCreateAndDeleteTaskFromXml() {
-        AccountData user = new AccountData("kremenamalia17@mail.ru", "TestParol");
-
-        app.getNavigation().goToHomePage();
-        app.getLogin().loginIfNeeded(user);
-        app.getNavigation().waitForAddTask();
-
         app.getTask().createTask(task);
 
         Assert.assertTrue("Задача '" + task.getTitle() + "' не создана",
